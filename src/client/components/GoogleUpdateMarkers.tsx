@@ -10,8 +10,14 @@ import {
  * Pins each Google core or spam update to the first chart point on or after
  * its announcement date, so a weekly bucket still gets the update that landed
  * mid-week. Updates past the last point are left out: the chart cannot show
- * what they did yet.
+ * what they did yet. Keyed by the point's date.
  */
+export function googleUpdatesByPoint(
+  dates: string[],
+): Map<string, GoogleSearchUpdate[]> {
+  return new Map(markersFor(dates));
+}
+
 function markersFor(dates: string[]): Array<[string, GoogleSearchUpdate[]]> {
   const sorted = sort(dates, (a, b) => a.localeCompare(b));
   if (sorted.length === 0) return [];
@@ -47,13 +53,7 @@ function UpdateMarker({
     <a href={updates[0].source} target="_blank" rel="noreferrer">
       <title>{`Google update: ${title}`}</title>
       <circle cx={x} cy={y + 4} r={8} fill="transparent" />
-      <circle
-        cx={x}
-        cy={y + 4}
-        r={3}
-        fill="var(--muted-foreground)"
-        fillOpacity={0.7}
-      />
+      <circle cx={x} cy={y + 4} r={3} fill="var(--o-ink-3)" fillOpacity={0.7} />
     </a>
   );
 }
@@ -75,8 +75,8 @@ export function GoogleUpdateMarkers({
       key={x}
       x={x}
       yAxisId={yAxisId}
-      stroke="var(--muted-foreground)"
-      strokeOpacity={0.35}
+      stroke="var(--o-ink-3)"
+      strokeOpacity={0.5}
       strokeDasharray="2 3"
       label={<UpdateMarker updates={updates} />}
     />
